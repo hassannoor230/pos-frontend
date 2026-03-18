@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  baseURL: 'https://pos-backend-pied-mu.vercel.app/api',
+  baseURL: 'https://pos-backend-ihpq.vercel.app/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
