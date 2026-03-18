@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useCart } from '../../hooks/useCart';
-import { createOrderAPI } from '../../api/order.api';
-import { formatCurrency } from '../../utils/formatCurrency';
-import Modal from '../common/Modal';
-import Invoice from './Invoice';
+import { useCart } from '../../hooks/useCart.js';
+import { createOrderAPI } from '../../api/order.api.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
+import Modal from '../common/Modal.jsx';
+import Invoice from './Invoice.jsx';
 import toast from 'react-hot-toast';
 import { BsCashCoin, BsScissors } from "react-icons/bs";
 import { CiCreditCard1 } from "react-icons/ci";

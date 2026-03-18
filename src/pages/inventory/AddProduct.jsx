@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   createProductAPI, updateProductAPI, getProductAPI, getCategoriesAPI,
-} from '../../api/product.api';
-import Input, { Select, Textarea } from '../../components/common/Input';
+} from '../../api/product.api.js';
+import Input, { Select, Textarea } from '../../components/common/Input.jsx';
 import toast from 'react-hot-toast';
 
 const UNITS = ['pcs', 'pairs', 'kg', 'g', 'L', 'mL', 'boxes', 'bags', 'sets', 'rolls'];

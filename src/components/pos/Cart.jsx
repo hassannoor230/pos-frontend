@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useCart } from '../../hooks/useCart';
-import { formatCurrency } from '../../utils/formatCurrency';
-import PaymentModal from './PaymentModal';
+import { useCart } from '../../hooks/useCart.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
+import PaymentModal from './PaymentModal.jsx';
 
 export default function Cart() {
   const { items, subtotal, tax, total, discount, note, paymentMethod, removeItem, updateQty, setDiscount, setNote, clearCart } = useCart();

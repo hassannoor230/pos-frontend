@@ -1,4 +1,4 @@
-import { formatCurrency, formatDateTime } from '../../utils/formatCurrency';
+import { formatCurrency, formatDateTime } from '../../utils/formatCurrency.js';
 import { useRef } from 'react';
 
 export default function Invoice({ order, onClose }) {

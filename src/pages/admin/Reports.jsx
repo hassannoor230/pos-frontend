@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { getSalesReportAPI, getBestSellersAPI, getLowStockReportAPI } from '../../api/report.api';
-import { formatCurrency } from '../../utils/formatCurrency';
-import Loader from '../../components/common/Loader';
+import { getSalesReportAPI, getBestSellersAPI, getLowStockReportAPI } from '../../api/report.api.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
+import Loader from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 import { BsCashCoin } from 'react-icons/bs';
 import { FiFileText, FiAlertTriangle, FiCheckCircle, FiPackage } from 'react-icons/fi';

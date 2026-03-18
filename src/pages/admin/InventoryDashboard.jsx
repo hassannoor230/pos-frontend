@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getProductsAPI } from '../../api/product.api';
-import { formatCurrency } from '../../utils/formatCurrency';
-import { useAuth } from '../../hooks/useAuth';
-import Loader, { SkeletonRow } from '../../components/common/Loader';
+import { getProductsAPI } from '../../api/product.api.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
+import { useAuth } from '../../hooks/useAuth.js';
+import Loader, { SkeletonRow } from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 
 const StatCard = ({ label, value, sub, icon, color = 'green' }) => (

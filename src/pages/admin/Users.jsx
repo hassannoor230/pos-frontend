@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { getUsersAPI, createUserAPI, updateUserAPI, deleteUserAPI, toggleUserAPI } from '../../api/order.api';
-import { ROLE_LABELS, ROLE_COLORS } from '../../utils/formatCurrency';
-import Modal from '../../components/common/Modal';
-import Loader, { SkeletonRow } from '../../components/common/Loader';
+import { getUsersAPI, createUserAPI, updateUserAPI, deleteUserAPI, toggleUserAPI } from '../../api/order.api.js';
+import { ROLE_LABELS, ROLE_COLORS } from '../../utils/formatCurrency.js';
+import Modal from '../../components/common/Modal.jsx';
+import Loader, { SkeletonRow } from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 
 const ROLES = ['super_admin', 'store_admin', 'cashier', 'inventory_manager'];

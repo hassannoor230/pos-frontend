@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
-import { ROLE_LABELS, ROLE_COLORS } from '../../utils/formatCurrency';
+import { useAuth } from '../../hooks/useAuth.js';
+import { ROLE_LABELS, ROLE_COLORS } from '../../utils/formatCurrency.js';
 
 const NAV = [
   { to: '/', end: true, label: 'Dashboard', icon: () => <path d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1h-4a1 1 0 01-1-1v-5zM4 13a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1v-5z"/>, roles: null },

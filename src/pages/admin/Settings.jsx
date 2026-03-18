@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useAuth } from '../../hooks/useAuth';
-import { updateProfileAPI, changePasswordAPI } from '../../api/auth.api';
-import { setUser } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth.js';
+import { updateProfileAPI, changePasswordAPI } from '../../api/auth.api.js';
+import { setUser } from '../../context/AuthContext.jsx';
 import { useDispatch } from 'react-redux';
 import toast from 'react-hot-toast';
 

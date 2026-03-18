@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getTodayOrdersAPI } from '../../api/order.api';
-import { formatCurrency, formatDateTime } from '../../utils/formatCurrency';
-import { useAuth } from '../../hooks/useAuth';
-import Loader from '../../components/common/Loader';
+import { getTodayOrdersAPI } from '../../api/order.api.js';
+import { formatCurrency, formatDateTime } from '../../utils/formatCurrency.js';
+import { useAuth } from '../../hooks/useAuth.js';
+import Loader from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 import { CiCreditCard1 , CiShoppingBasket } from "react-icons/ci";
 import { BsCashCoin } from "react-icons/bs";

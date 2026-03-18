@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from 'react-redux';
-import { logout, setUser, loginThunk } from '../context/AuthContext';
-import { ROLES } from '../utils/formatCurrency';
+import { logout, setUser, loginThunk } from '../context/AuthContext.jsx';
+import { ROLES } from '../utils/formatCurrency.js';
 
 export const useAuth = () => {
   const dispatch = useDispatch();

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '../../hooks/useAuth';
-import { useCart } from '../../hooks/useCart';
+import { useAuth } from '../../hooks/useAuth.js';
+import { useCart } from '../../hooks/useCart.js';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const PAGE_TITLES = {

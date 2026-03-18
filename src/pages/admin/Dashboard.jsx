@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell, PieChart, Pie, Legend } from 'recharts';
-import { getDashboardAPI } from '../../api/report.api';
-import { formatCurrency, formatNumber } from '../../utils/formatCurrency';
-import { useAuth } from '../../hooks/useAuth';
-import Loader from '../../components/common/Loader';
-import InventoryDashboard from './InventoryDashboard';
-import CashierDashboard from './CashierDashboard';
+import { getDashboardAPI } from '../../api/report.api.js';
+import { formatCurrency, formatNumber } from '../../utils/formatCurrency.js';
+import { useAuth } from '../../hooks/useAuth.js';
+import Loader from '../../components/common/Loader.jsx';
+import InventoryDashboard from './InventoryDashboard.jsx';
+import CashierDashboard from './CashierDashboard.jsx';
 import toast from 'react-hot-toast';
 import { BsCashCoin } from 'react-icons/bs';
 import { FiTrendingUp, FiFileText, FiAlertTriangle, FiCheckCircle, FiPackage } from 'react-icons/fi';

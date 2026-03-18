@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { loginAPI } from '../api/auth.api';
+import { loginAPI } from '../api/auth.api.js';
 
 export const loginThunk = createAsyncThunk('auth/login', async (credentials, { rejectWithValue }) => {
   try {

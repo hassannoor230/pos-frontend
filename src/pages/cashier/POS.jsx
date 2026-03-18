@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ProductGrid from '../../components/pos/ProductGrid';
-import Cart from '../../components/pos/Cart';
+import ProductGrid from '../../components/pos/ProductGrid.jsx';
+import Cart from '../../components/pos/Cart.jsx';
 
 export default function POS() {
   const [showCartMobile, setShowCartMobile] = useState(false);

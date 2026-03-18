@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { getTodayOrdersAPI } from '../../api/order.api';
-import { formatCurrency, formatDateTime } from '../../utils/formatCurrency';
-import Loader from '../../components/common/Loader';
+import { getTodayOrdersAPI } from '../../api/order.api.js';
+import { formatCurrency, formatDateTime } from '../../utils/formatCurrency.js';
+import Loader from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 
 export default function TodaySales() {

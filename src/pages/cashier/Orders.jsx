@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getOrdersAPI, refundOrderAPI } from '../../api/order.api';
-import { formatCurrency, formatDateTime } from '../../utils/formatCurrency';
-import { useAuth } from '../../hooks/useAuth';
-import Modal from '../../components/common/Modal';
-import Loader, { SkeletonRow } from '../../components/common/Loader';
+import { getOrdersAPI, refundOrderAPI } from '../../api/order.api.js';
+import { formatCurrency, formatDateTime } from '../../utils/formatCurrency.js';
+import { useAuth } from '../../hooks/useAuth.js';
+import Modal from '../../components/common/Modal.js';
+import Loader, { SkeletonRow } from '../../components/common/Loader.jsx';
 import toast from 'react-hot-toast';
 
 const PM_BADGE = { cash: 'badge-green', card: 'badge-blue', online: 'badge-amber', split: 'badge-purple' };

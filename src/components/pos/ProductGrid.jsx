@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { getProductsAPI, getCategoriesAPI } from '../../api/product.api';
-import { useCart } from '../../hooks/useCart';
-import { useNotificationSound } from '../../hooks/useNotificationSound';
-import { formatCurrency } from '../../utils/formatCurrency';
+import { getProductsAPI, getCategoriesAPI } from '../../api/product.api.js';
+import { useCart } from '../../hooks/useCart.js';
+import { useNotificationSound } from '../../hooks/useNotificationSound.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
 import toast from 'react-hot-toast';
 import {
   FaBoxOpen, FaTshirt, FaAppleAlt, FaCouch,
@@ -32,6 +32,12 @@ function VariantPopup({ product, onSelect, onClose }) {
   const wrapRef = useRef();
   const activeVariants = (product.variants || []).filter(v => v.isActive !== false);
 
+  // Pre-select first available (in-stock) variant by default
+  const firstAvailable = activeVariants.find(v => v.stock > 0) || null;
+  const [selected, setSelected] = useState(firstAvailable?._id ?? null);
+
+  const selectedVariant = activeVariants.find(v => v._id === selected) ?? null;
+
   useEffect(() => {
     const handler = (e) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target)) onClose();
@@ -52,8 +58,10 @@ function VariantPopup({ product, onSelect, onClose }) {
             <p className="font-display font-bold text-white text-sm">{product.name}</p>
             <p className="text-slate-500 text-[10px]">Variant select karein cart mein add karne ke liye</p>
           </div>
-          <button onClick={onClose}
-            className="w-7 h-7 border border-white/10 text-slate-400 hover:text-white rounded-lg flex items-center justify-center">
+          <button
+            onClick={onClose}
+            className="w-7 h-7 border border-white/10 text-slate-400 hover:text-white rounded-lg flex items-center justify-center"
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -67,31 +75,48 @@ function VariantPopup({ product, onSelect, onClose }) {
           ) : (
             activeVariants.map((variant) => {
               const outOfStock = variant.stock <= 0;
+              const isSelected = selected === variant._id;
+
               return (
                 <button
                   key={variant._id}
                   type="button"
                   disabled={outOfStock}
-                  onClick={() => onSelect(variant)}
+                  onClick={() => !outOfStock && setSelected(variant._id)}
                   className={`w-full flex items-center justify-between px-3 py-3 rounded-xl border text-left transition-all
                     ${outOfStock
                       ? 'border-white/[0.04] opacity-40 cursor-not-allowed'
-                      : 'border-white/[0.07] hover:border-accent-green/50 hover:bg-accent-green/5 cursor-pointer'
+                      : isSelected
+                        ? 'border-accent-green bg-accent-green/10 ring-1 ring-accent-green/40'
+                        : 'border-white/[0.07] hover:border-accent-green/50 hover:bg-accent-green/5 cursor-pointer'
                     }`}
                 >
-                  <div className="space-y-0.5">
-                    <p className="text-slate-200 text-xs font-medium">{variant.name}</p>
-                    {variant.attributes?.length > 0 && (
-                      <div className="flex gap-2">
-                        {variant.attributes.map((a, i) => (
-                          <span key={i} className="text-[9px] text-slate-500">
-                            {a.key}: <span className="text-slate-400">{a.value}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    <p className="text-[9px] text-slate-600 font-mono">{variant.sku}</p>
+                  <div className="flex items-center gap-2.5">
+                    {/* Selection indicator dot */}
+                    <div
+                      className={`w-3.5 h-3.5 rounded-full border-2 flex-shrink-0 transition-all
+                        ${outOfStock
+                          ? 'border-white/10'
+                          : isSelected
+                            ? 'border-accent-green bg-accent-green'
+                            : 'border-slate-600'
+                        }`}
+                    />
+                    <div className="space-y-0.5">
+                      <p className="text-slate-200 text-xs font-medium">{variant.name}</p>
+                      {variant.attributes?.length > 0 && (
+                        <div className="flex gap-2">
+                          {variant.attributes.map((a, i) => (
+                            <span key={i} className="text-[9px] text-slate-500">
+                              {a.key}: <span className="text-slate-400">{a.value}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <p className="text-[9px] text-slate-600 font-mono">{variant.sku}</p>
+                    </div>
                   </div>
+
                   <div className="text-right space-y-0.5 ml-3 flex-shrink-0">
                     <p className="text-accent-green font-display font-bold text-sm">
                       {formatCurrency(variant.price)}
@@ -112,10 +137,23 @@ function VariantPopup({ product, onSelect, onClose }) {
           )}
         </div>
 
-        <div className="px-4 py-2.5 border-t border-white/[0.06]">
-          <p className="text-center text-slate-600 text-[10px]">
-            {activeVariants.filter(v => v.stock > 0).length} / {activeVariants.length} variants available
+        {/* Footer with confirm button */}
+        <div className="px-4 py-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+          <p className="text-slate-600 text-[10px]">
+            {activeVariants.filter(v => v.stock > 0).length} / {activeVariants.length} available
           </p>
+          <button
+            type="button"
+            disabled={!selectedVariant}
+            onClick={() => selectedVariant && onSelect(selectedVariant)}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all
+              ${selectedVariant
+                ? 'bg-accent-green text-black hover:bg-accent-green/80'
+                : 'bg-white/5 text-slate-600 cursor-not-allowed'
+              }`}
+          >
+            Cart Mein Add Karein
+          </button>
         </div>
       </div>
     </div>
@@ -132,9 +170,9 @@ function ProductCard({ product, onAdd }) {
     ? product.image
     : (CATEGORY_FALLBACK[product.category?.name] || DEFAULT_IMG);
 
-  const hasVariants   = product.hasVariants && product.variants?.length > 0;
+  const hasVariants    = product.hasVariants && product.variants?.length > 0;
   const activeVariants = hasVariants ? product.variants.filter(v => v.isActive !== false) : [];
-  const displayStock  = hasVariants
+  const displayStock   = hasVariants
     ? activeVariants.reduce((s, v) => s + v.stock, 0)
     : product.stock;
   const outOfStock = displayStock <= 0;
@@ -242,7 +280,7 @@ export default function ProductGrid({ onCartClick }) {
     }
   };
 
-  // ── When variant is chosen from popup ─────────────────────────────────────
+  // ── When variant is confirmed from popup ───────────────────────────────────
   const handleVariantSelect = (variant) => {
     addToCart(variantPopup, variant);
     setVariantPopup(null);
@@ -305,8 +343,10 @@ export default function ProductGrid({ onCartClick }) {
       {/* Category Sidebar */}
       <div className="hidden sm:flex w-[180px] flex-col border-r border-white/10 bg-slate-900 overflow-y-auto">
         <div className="p-3 space-y-1">
-          <button onClick={() => setActiveCategory('all')}
-            className={`flex items-center gap-2 px-2 py-2 rounded-lg text-xs w-full ${activeCategory === 'all' ? 'bg-accent-green/20 text-accent-green' : 'text-slate-400 hover:bg-white/5'}`}>
+          <button
+            onClick={() => setActiveCategory('all')}
+            className={`flex items-center gap-2 px-2 py-2 rounded-lg text-xs w-full ${activeCategory === 'all' ? 'bg-accent-green/20 text-accent-green' : 'text-slate-400 hover:bg-white/5'}`}
+          >
             <FaThLarge/>
             <span className="flex-1 text-left">All Products</span>
             <span className="text-[9px]">{products.length}</span>
@@ -315,8 +355,11 @@ export default function ProductGrid({ onCartClick }) {
             const Icon  = CATEGORY_ICONS[cat.name] || FaBoxOpen;
             const count = products.filter(p => p.category?._id === cat._id).length;
             return (
-              <button key={cat._id} onClick={() => setActiveCategory(cat._id)}
-                className={`flex items-center gap-2 px-2 py-2 rounded-lg text-xs w-full ${activeCategory === cat._id ? 'bg-accent-green/20 text-accent-green' : 'text-slate-400 hover:bg-white/5'}`}>
+              <button
+                key={cat._id}
+                onClick={() => setActiveCategory(cat._id)}
+                className={`flex items-center gap-2 px-2 py-2 rounded-lg text-xs w-full ${activeCategory === cat._id ? 'bg-accent-green/20 text-accent-green' : 'text-slate-400 hover:bg-white/5'}`}
+              >
                 <Icon/>
                 <span className="truncate flex-1 text-left">{cat.name}</span>
                 <span className="text-[9px]">{count}</span>
